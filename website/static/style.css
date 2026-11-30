@@ -1,0 +1,275 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --navy: #172b3a;
+    --navy-light: #243f50;
+    --cream: #f8f5ef;
+    --white: #ffffff;
+    --gold: #c69b58;
+    --text: #293943;
+    --muted: #78858c;
+    --border: #e8e4dc;
+    --shadow: 0 8px 28px rgba(23, 43, 58, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin: 30px 0 18px;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--navy);
+}
+
+/* Navigation */
+
+nav {
+    background: var(--navy);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: var(--shadow);
+}
+
+nav a {
+    color: white;
+    margin-right: 22px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* Main layout */
+
+.container, main {
+    width: 86%;
+    max-width: 1250px;
+    margin: 45px auto;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 55px 7%;
+    border-radius: 0 0 28px 28px;
+}
+
+header h1 {
+    color: white;
+}
+
+header p {
+    color: #d7e0e4;
+}
+
+/* Sections and cards */
+
+section, .card, .form-container {
+    background: var(--white);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(23, 43, 58, 0.13);
+}
+
+/* Forms */
+
+form {
+    margin: 15px 0;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: var(--navy);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 5px 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198, 155, 88, 0.15);
+}
+
+/* Buttons */
+
+button, input[type="submit"] {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover, input[type="submit"]:hover {
+    background: var(--gold);
+    color: var(--navy);
+    transform: translateY(-1px);
+}
+
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 18px 0 28px;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+    text-align: left;
+    padding: 15px;
+    font-weight: 600;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover td {
+    background: #faf8f3;
+}
+
+/* Lists */
+
+ul {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Login and registration */
+
+.form-container {
+    max-width: 460px;
+    margin: 65px auto;
+    padding: 38px;
+}
+
+.form-container h1, .form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Footer */
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+footer p {
+    color: #d7e0e4;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    .container, main {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-right: 10px;
+    }
+
+    section, .card {
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

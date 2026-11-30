@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authors and Books</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <h1>Authors and Books</h1>
+
+    <nav>
+        <a href="{{ url_for('library') }}">Library</a> |
+        <a href="{{ url_for('loans') }}">Loans</a> |
+        <a href="{{ url_for('most_borrowed') }}">Most Borrowed</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <h2>Authors and Their Book Counts</h2>
+
+    {% if authors_with_counts %}
+        <table>
+            <tr>
+                <th>Author</th>
+                <th>Number of Books</th>
+            </tr>
+            {% for author in authors_with_counts %}
+            <tr>
+                <td>{{ author.name }}</td>
+                <td>{{ author.book_count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No authors found.</p>
+    {% endif %}
+
+    <h2>Books With Author and Publisher From the Same Country</h2>
+
+    {% if same_country_books %}
+        <table>
+            <tr>
+                <th>Book</th>
+                <th>Author</th>
+                <th>Author Country</th>
+                <th>Publisher</th>
+                <th>Publisher Country</th>
+            </tr>
+            {% for book in same_country_books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author_name }}</td>
+                <td>{{ book.author_country }}</td>
+                <td>{{ book.publisher_name }}</td>
+                <td>{{ book.publisher_country }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No books found with matching author and publisher countries.</p>
+    {% endif %}
+
+</div>
+</body>
+</html>

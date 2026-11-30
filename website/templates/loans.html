@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Loans</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <h1>Library Loans</h1>
+
+    <nav>
+        <a href="{{ url_for('library') }}">Library</a> |
+        <a href="{{ url_for('most_borrowed') }}">Most Borrowed</a> |
+        <a href="{{ url_for('authors_books') }}">Authors and Books</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <h2>Active Loans</h2>
+
+    {% if active_loans %}
+        <table>
+            <tr>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Loan Date</th>
+            </tr>
+            {% for loan in active_loans %}
+            <tr>
+                <td>{{ loan.book_title }}</td>
+                <td>{{ loan.member_name }}</td>
+                <td>{{ loan.loan_date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>There are no active loans.</p>
+    {% endif %}
+
+    <h2>Members Who Never Borrowed</h2>
+
+    {% if members_without_loans %}
+        <ul>
+            {% for member in members_without_loans %}
+                <li>{{ member.name }} — {{ member.email }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>All members have borrowed books.</p>
+    {% endif %}
+
+    <h2>Books Never Borrowed</h2>
+
+    {% if books_without_loans %}
+        <ul>
+            {% for book in books_without_loans %}
+                <li>{{ book.title }} — {{ book.price }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>All books have been borrowed.</p>
+    {% endif %}
+
+</div>
+</body>
+</html>

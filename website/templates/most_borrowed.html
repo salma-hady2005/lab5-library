@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Most Borrowed Books</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <h1>Most Borrowed Books</h1>
+
+    <nav>
+        <a href="{{ url_for('library') }}">Library</a> |
+        <a href="{{ url_for('loans') }}">Loans</a> |
+        <a href="{{ url_for('authors_books') }}">Authors and Books</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <h2>Top Three Most Borrowed Books</h2>
+
+    {% if top_books %}
+        <table>
+            <tr>
+                <th>Book Title</th>
+                <th>Number of Loans</th>
+            </tr>
+            {% for book in top_books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.loan_count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No borrowing information available.</p>
+    {% endif %}
+
+    <h2>Member With the Most Loans</h2>
+
+    {% if top_member %}
+        {% for member in top_member %}
+            <p><strong>{{ member.name }}</strong></p>
+            <p>Number of loans: {{ member.loan_count }}</p>
+        {% endfor %}
+    {% else %}
+        <p>No member borrowing information available.</p>
+    {% endif %}
+
+</div>
+</body>
+</html>

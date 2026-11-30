@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <h1>Welcome to Our Library</h1>
+    <p>Hello, {{ session.get('username', 'Reader') }}!</p>
+
+    <nav>
+        <a href="{{ url_for('library') }}">Library</a> |
+        <a href="{{ url_for('loans') }}">Loans</a> |
+        <a href="{{ url_for('most_borrowed') }}">Most Borrowed</a> |
+        <a href="{{ url_for('authors_books') }}">Authors and Books</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2>Search Books</h2>
+
+    <form method="GET" action="{{ url_for('library') }}">
+        <input type="text" name="keyword"
+               placeholder="Search by title" value="{{ keyword }}">
+
+        <input type="number" step="0.01" name="min_price"
+               placeholder="Minimum price" value="{{ min_price }}">
+
+        <input type="number" step="0.01" name="max_price"
+               placeholder="Maximum price" value="{{ max_price }}">
+
+        <h3>Categories</h3>
+        {% for category in categories %}
+            <label>
+                <input type="checkbox" name="category_id"
+                       value="{{ category.category_id }}"
+                       {% if category.category_id|string in selected_categories %}checked{% endif %}>
+                {{ category.name }}
+            </label>
+        {% endfor %}
+
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Search Results</h2>
+
+    {% if books %}
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Price</th>
+            </tr>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No books found.</p>
+    {% endif %}
+
+    <h2>Complete Book Catalogue</h2>
+
+    {% if catalogue_books %}
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Year</th>
+            </tr>
+            {% for book in catalogue_books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author_name }}</td>
+                <td>{{ book.publisher_name or 'Unknown' }}</td>
+                <td>{{ book.category_name or 'Uncategorized' }}</td>
+                <td>{{ book.price }}</td>
+                <td>{{ book.publish_year or 'Unknown' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+    <h2>Category Reports</h2>
+    {% for item in category_reports %}
+        <p>
+            {{ item.category_name }}:
+            {{ item.book_count }} books,
+            average price: {{ item.average_price or 0 }}
+        </p>
+    {% endfor %}
+
+    <h2>Authors With At Least Two Books</h2>
+    {% for author in prolific_authors %}
+        <p>{{ author.author_name }} — {{ author.book_count }} books</p>
+    {% else %}
+        <p>No authors currently have at least two books.</p>
+    {% endfor %}
+
+    <h2>Price Statistics</h2>
+    <p>Total books: {{ price_report.total_books }}</p>
+    <p>Total price: {{ price_report.total_price }}</p>
+    <p>Minimum price: {{ price_report.minimum_price }}</p>
+    <p>Maximum price: {{ price_report.maximum_price }}</p>
+
+</div>
+</body>
+</html>
+
